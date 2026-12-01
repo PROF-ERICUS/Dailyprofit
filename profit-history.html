@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit History | Profit Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">₵</div>
+            <div>
+                <h2>Profit Tracker</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="record-profit.html">＋ Record Profit</a>
+            <a href="profit-history.html" class="active">▤ Profit History</a>
+            <a href="staff.html" id="staffLink">♙ Staff Management</a>
+            <a href="reports.html" id="reportsLink">▥ Reports</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            ⇥ Sign Out
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Profit History</h1>
+                <p>Review and manage recorded profit entries.</p>
+            </div>
+
+            <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole">Loading...</span>
+            </div>
+        </header>
+
+        <section class="history-summary">
+            <div class="summary-card">
+                <p>Filtered Profit Total</p>
+                <h2 id="filteredTotal">GH₵ 0.00</h2>
+                <small id="recordCount">0 records</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Highest Individual Entry</p>
+                <h2 id="highestEntry">GH₵ 0.00</h2>
+                <small>Within current results</small>
+            </div>
+        </section>
+
+        <section class="dashboard-panel history-panel">
+
+            <div class="history-heading">
+                <div>
+                    <h3>All Profit Records</h3>
+                    <p>Search and filter your profit history.</p>
+                </div>
+
+                <button id="exportCSV" class="export-button">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="filter-controls">
+
+                <div>
+                    <label for="searchInput">Search</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search staff or description..."
+                    >
+                </div>
+
+                <div>
+                    <label for="startDate">From Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div>
+                    <label for="endDate">To Date</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <div class="filter-actions">
+                    <button id="filterButton">Apply Filters</button>
+                    <button id="clearFilters">Clear</button>
+                </div>
+
+            </div>
+
+            <div id="historyMessage" class="history-message"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Staff Member</th>
+                            <th>Description</th>
+                            <th>Profit Amount</th>
+                            <th>Recorded On</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="5">Loading records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="js/history.js"></script>
+
+</body>
+</html>

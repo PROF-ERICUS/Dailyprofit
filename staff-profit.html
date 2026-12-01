@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Profit | Daily Profit Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main class="staff-dashboard">
+
+    <header class="staff-header">
+        <div>
+            <h1>DAILY PROFIT TRACKER</h1>
+            <p>Welcome, <strong id="staffName">Staff</strong></p>
+        </div>
+
+        <button type="button" id="changeStaff">
+            Change Staff
+        </button>
+    </header>
+
+    <div class="staff-layout">
+
+        <!-- LEFT: PROFIT ENTRY -->
+        <section class="staff-entry-card">
+
+            <h2>Record Daily Profit</h2>
+
+            <p class="section-description">
+                Enter your daily profit details below.
+            </p>
+
+            <form id="profitForm">
+
+                <label for="profitAmount">Profit Amount (GH₵)</label>
+
+                <input
+                    type="number"
+                    id="profitAmount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter profit amount"
+                    required
+                >
+
+                <label for="profitDate">Profit Date</label>
+
+                <input
+                    type="date"
+                    id="profitDate"
+                    required
+                >
+
+                <label for="description">Description (Optional)</label>
+
+                <textarea
+                    id="description"
+                    rows="4"
+                    placeholder="Enter a short description"
+                ></textarea>
+
+                <button type="submit" id="submitProfit">
+                    Submit Profit
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <!-- RIGHT: PROFIT HISTORY -->
+        <section class="staff-history-card">
+
+            <h2>My Profit History</h2>
+
+            <p class="section-description">
+                Track your submitted profit records.
+            </p>
+
+            <!-- PROFIT SUMMARY -->
+            <div class="staff-summary-grid">
+
+                <div class="staff-summary-card">
+                    <span>Total Profit</span>
+                    <h3 id="myTotalProfit">GH₵ 0.00</h3>
+                </div>
+
+                <div class="staff-summary-card">
+                    <span>Today's Profit</span>
+                    <h3 id="myTodayProfit">GH₵ 0.00</h3>
+                </div>
+
+            </div>
+
+
+            <!-- COLLAPSIBLE PROFIT HISTORY -->
+            <details class="history-accordion">
+
+                <summary>
+
+                    <span class="history-title">
+                        <strong>Recent Records</strong>
+
+                        <small>
+                            View all your submitted profit records
+                        </small>
+                    </span>
+
+                    <span class="history-toggle">
+                        View History
+                        <span class="arrow">⌄</span>
+                    </span>
+
+                </summary>
+
+
+                <!-- HISTORY TABLE -->
+                <div class="staff-history-table">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Profit</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="myProfitHistory">
+
+                            <tr>
+                                <td colspan="3">
+                                    Loading records...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </details>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script type="module" src="js/staff-profit.js"></script>
+
+</body>
+</html>

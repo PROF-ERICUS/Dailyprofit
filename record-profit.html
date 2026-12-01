@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Profit | Profit Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">₵</div>
+            <div>
+                <h2>Profit Tracker</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="record-profit.html" class="active">＋ Record Profit</a>
+            <a href="profit-history.html">▤ Profit History</a>
+            <a href="staff.html" id="staffLink">♙ Staff Management</a>
+            <a href="reports.html" id="reportsLink">▥ Reports</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            ⇥ Sign Out
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Record Daily Profit</h1>
+                <p>Enter the profit made for the selected day.</p>
+            </div>
+
+            <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole">Loading...</span>
+            </div>
+        </header>
+
+        <section class="record-container">
+
+            <div class="record-heading">
+                <div class="record-icon">₵</div>
+                <div>
+                    <h2>New Profit Entry</h2>
+                    <p>All amounts must be entered in Ghana cedis.</p>
+                </div>
+            </div>
+
+            <form id="recordProfitForm">
+
+                <div class="form-group">
+                    <label for="profitAmount">Profit Amount (GH₵)</label>
+
+                    <div class="amount-input">
+                        <span>GH₵</span>
+                        <input
+                            type="number"
+                            id="profitAmount"
+                            placeholder="0.00"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="profitDate">Profit Date</label>
+                    <input
+                        type="date"
+                        id="profitDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        Description (Optional)
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Add a short note about this profit..."
+                    ></textarea>
+                </div>
+
+                <div id="formMessage" class="form-message"></div>
+
+                <button type="submit" id="submitProfit">
+                    Save Profit Record
+                </button>
+
+                <a href="dashboard.html" class="back-link">
+                    Back to Dashboard
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="js/profit.js"></script>
+
+</body>
+</html>

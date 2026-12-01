@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | Profit Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">₵</div>
+            <div>
+                <h2>Profit Tracker</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="record-profit.html">＋ Record Profit</a>
+            <a href="profit-history.html">▤ Profit History</a>
+            <a href="staff.html">♙ Staff Management</a>
+            <a href="reports.html" class="active">▥ Reports</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            ⇥ Sign Out
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Reports & Analytics</h1>
+                <p>Understand your profit performance.</p>
+            </div>
+
+            <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole">Loading...</span>
+            </div>
+        </header>
+
+        <section class="report-filters dashboard-panel">
+
+            <div>
+                <label for="reportPeriod">Report Period</label>
+                <select id="reportPeriod">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly" selected>Monthly</option>
+                    <option value="yearly">Yearly</option>
+                    <option value="all">All Time</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="reportDate">Select Date</label>
+                <input type="date" id="reportDate">
+            </div>
+
+            <button id="generateReport">Generate Report</button>
+            <button id="exportReport" class="export-button">
+                Export CSV
+            </button>
+
+        </section>
+
+        <div id="reportMessage" class="report-message"></div>
+
+        <section class="summary-cards report-cards">
+
+            <div class="summary-card">
+                <p>Total Profit</p>
+                <h2 id="periodProfit">GH₵ 0.00</h2>
+                <small>Selected period</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Entries</p>
+                <h2 id="periodEntries">0</h2>
+                <small>Profit submissions</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Best Profit Day</p>
+                <h2 id="bestDayProfit">GH₵ 0.00</h2>
+                <small id="bestDayDate">No records yet</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Average Daily Profit</p>
+                <h2 id="averageProfit">GH₵ 0.00</h2>
+                <small>Average across recorded days</small>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid report-grid">
+
+            <div class="dashboard-panel">
+                <h3>Profit Performance</h3>
+                <p>Profit distribution across the selected period.</p>
+                <canvas id="reportChart"></canvas>
+            </div>
+
+            <div class="dashboard-panel">
+                <h3>Top Performing Staff</h3>
+                <p>Ranked by total recorded profit.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Staff Member</th>
+                                <th>Total Profit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffPerformance">
+                            <tr>
+                                <td colspan="2">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-panel report-table-panel">
+            <h3>Daily Profit Breakdown</h3>
+            <p>Combined profit recorded for each date.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Number of Entries</th>
+                            <th>Total Daily Profit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dailyBreakdown">
+                        <tr>
+                            <td colspan="3">Loading reports...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="js/reports.js"></script>
+
+</body>
+</html>

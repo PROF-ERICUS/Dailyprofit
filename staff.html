@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management | Profit Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">₵</div>
+            <div>
+                <h2>Profit Tracker</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="record-profit.html">＋ Record Profit</a>
+            <a href="profit-history.html">▤ Profit History</a>
+            <a href="staff.html" class="active">♙ Staff Management</a>
+            <a href="reports.html">▥ Reports</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            ⇥ Sign Out
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Staff Management</h1>
+                <p>Manage staff accounts and permissions.</p>
+            </div>
+
+            <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole">Loading...</span>
+            </div>
+        </header>
+
+        <section class="staff-summary">
+
+            <div class="summary-card">
+                <p>Total Staff Accounts</p>
+                <h2 id="totalStaff">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Active Accounts</p>
+                <h2 id="activeStaff">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Inactive Accounts</p>
+                <h2 id="inactiveStaff">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Administrators</p>
+                <h2 id="adminCount">0</h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-panel staff-panel">
+
+            <div class="staff-heading">
+                <div>
+                    <h3>Registered Users</h3>
+                    <p>Review and manage system access.</p>
+                </div>
+
+                <button id="refreshStaff" class="export-button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="staff-search">
+                <input
+                    type="search"
+                    id="staffSearch"
+                    placeholder="Search by name or email..."
+                >
+            </div>
+
+            <div id="staffMessage" class="staff-message"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Staff Name</th>
+                            <th>Role</th>
+                            <th>Account Status</th>
+                            <th>Date Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="staffTable">
+                        <tr>
+                            <td colspan="5">Loading staff accounts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="dashboard-panel staff-instructions">
+            <h3>Adding a New Staff Member</h3>
+            <p>
+                Create the account in Supabase Authentication.
+                The database automatically creates the staff profile.
+            </p>
+
+            <ol>
+                <li>Open your Supabase project.</li>
+                <li>Go to Authentication → Users.</li>
+                <li>Select Add User → Create New User.</li>
+                <li>Enter the staff member's email and temporary password.</li>
+                <li>Confirm the user if required and create the account.</li>
+                <li>Return here to manage their account.</li>
+            </ol>
+
+            <a
+                href="https://supabase.com/dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="action-button"
+            >
+                Open Supabase Dashboard
+            </a>
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="js/staff.js"></script>
+
+</body>
+</html>

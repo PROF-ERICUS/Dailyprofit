@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Access | Daily Profit Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <div class="login-card">
+            <h1>DAILY PROFIT TRACKER</h1>
+            <p>Select your name to continue</p>
+
+            <form id="staffAccessForm">
+                <label for="staffSelect">Staff Name</label>
+                <select id="staffSelect" required>
+                    <option value="">Loading staff...</option>
+                </select>
+
+                <button type="submit" id="continueBtn">
+                    Continue
+                </button>
+            </form>
+
+            <p id="message"></p>
+
+            <p>
+                <a href="index.html">Administrator Login</a>
+            </p>
+        </div>
+    </main>
+
+    <script type="module" src="js/staff-access.js"></script>
+</body>
+</html>

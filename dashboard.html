@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Tracker | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">₵</div>
+            <div>
+                <h2>Profit Tracker</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active">▦ Dashboard</a>
+            <a href="record-profit.html">＋ Record Profit</a>
+            <a href="profit-history.html">▤ Profit History</a>
+            <a href="staff.html" id="staffLink">♙ Staff Management</a>
+            <a href="reports.html" id="reportsLink">▥ Reports</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            ⇥ Sign Out
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your profit management overview.</p>
+            </div>
+            <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole">Loading...</span>
+            </div>
+        </header>
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <p>Today's Profit</p>
+                <h2 id="todayProfit">GH₵ 0.00</h2>
+                <small>Profit recorded today</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Cumulative Profit</p>
+                <h2 id="totalProfit">GH₵ 0.00</h2>
+                <small>Total accumulated profit</small>
+            </div>
+
+            <div class="summary-card">
+                <p>This Month</p>
+                <h2 id="monthlyProfit">GH₵ 0.00</h2>
+                <small>Current month's profit</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Best Profit Day</p>
+                <h2 id="bestProfit">GH₵ 0.00</h2>
+                <small id="bestDate">No records yet</small>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-panel chart-panel">
+                <h3>Daily Profit Performance</h3>
+                <p>Profit recorded over the last 7 days</p>
+                <canvas id="profitChart"></canvas>
+            </div>
+
+            <div class="dashboard-panel">
+                <h3>Quick Actions</h3>
+                <p>Manage daily profit records</p>
+
+                <a class="action-button" href="record-profit.html">
+                    + Record Daily Profit
+                </a>
+
+                <a class="action-button secondary"
+                   href="profit-history.html">
+                    View Profit History
+                </a>
+            </div>
+
+        </section>
+
+        <section class="dashboard-panel recent-panel">
+            <h3>Recent Profit Records</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Staff Member</th>
+                            <th>Description</th>
+                            <th>Profit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentRecords">
+                        <tr>
+                            <td colspan="4">Loading records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
