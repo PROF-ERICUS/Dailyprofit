@@ -4,49 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Management | Profit Tracker</title>
+
+    <title>Staff Management | ERICSVAULT</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
 <div class="app-layout">
 
-    <aside class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="mainSidebar">
+
         <div class="sidebar-brand">
-            <div class="brand-icon">₵</div>
-            <div>
-                <h2>Profit Tracker</h2>
-                <small>Management System</small>
+
+            <div class="brand-icon">
+                <img
+                    src="assets/ERICSVAULT LOGO.pdf.jpeg"
+                    alt="ERICSVAULT Logo"
+                >
             </div>
+
+            <div>
+                <h2>ERICSVAULT</h2>
+                <small>Daily Profit Tracker</small>
+            </div>
+
         </div>
 
         <nav>
             <a href="dashboard.html">▦ Dashboard</a>
+
             <a href="record-profit.html">＋ Record Profit</a>
+
             <a href="profit-history.html">▤ Profit History</a>
+
             <a href="staff.html" class="active">♙ Staff Management</a>
-            <a href="reports.html">▥ Reports</a>
+
+            <a href="reports.html" id="reportsLink">▥ Reports</a>
         </nav>
 
         <button id="logoutButton" class="logout-button">
             ⇥ Sign Out
         </button>
+
     </aside>
 
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
-            <div>
-                <h1>Staff Management</h1>
-                <p>Manage staff accounts and permissions.</p>
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainSidebar"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Staff Management</h1>
+                    <p>Manage staff accounts and permissions.</p>
+                </div>
+
             </div>
 
             <div class="user-info">
                 <span id="userName">Loading...</span>
                 <span id="userRole">Loading...</span>
             </div>
+
         </header>
 
+        <!-- STAFF SUMMARY -->
         <section class="staff-summary">
 
             <div class="summary-card">
@@ -71,9 +112,11 @@
 
         </section>
 
+        <!-- STAFF MANAGEMENT TABLE -->
         <section class="dashboard-panel staff-panel">
 
             <div class="staff-heading">
+
                 <div>
                     <h3>Registered Users</h3>
                     <p>Review and manage system access.</p>
@@ -82,20 +125,27 @@
                 <button id="refreshStaff" class="export-button">
                     ↻ Refresh
                 </button>
+
             </div>
 
+            <!-- SEARCH -->
             <div class="staff-search">
+
                 <input
                     type="search"
                     id="staffSearch"
                     placeholder="Search by name or email..."
                 >
+
             </div>
 
             <div id="staffMessage" class="staff-message"></div>
 
+            <!-- STAFF TABLE -->
             <div class="table-wrapper">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>Staff Name</th>
@@ -107,17 +157,26 @@
                     </thead>
 
                     <tbody id="staffTable">
+
                         <tr>
-                            <td colspan="5">Loading staff accounts...</td>
+                            <td colspan="5">
+                                Loading staff accounts...
+                            </td>
                         </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
 
         </section>
 
+        <!-- STAFF INSTRUCTIONS -->
         <section class="dashboard-panel staff-instructions">
+
             <h3>Adding a New Staff Member</h3>
+
             <p>
                 Create the account in Supabase Authentication.
                 The database automatically creates the staff profile.
@@ -140,9 +199,16 @@
             >
                 Open Supabase Dashboard
             </a>
+
         </section>
 
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            ERICSVAULT Daily Profit Tracker © 2026
+        </footer>
+
     </main>
+
 </div>
 
 <script type="module" src="js/staff.js"></script>
