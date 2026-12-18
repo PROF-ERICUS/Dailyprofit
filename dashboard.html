@@ -4,126 +4,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Profit Tracker | Dashboard</title>
+
     <link rel="stylesheet" href="css/style.css">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
 <div class="app-layout">
 
-    <aside class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="mainSidebar">
+
+        <!-- BRAND -->
         <div class="sidebar-brand">
-            <div class="brand-icon">₵</div>
+
+            <div class="brand-icon">
+                <img
+                    src="assets/ERICSVAULT LOGO.pdf.jpeg"
+                    alt="ERICSVAULT Logo"
+                >
+            </div>
+
             <div>
                 <h2>Profit Tracker</h2>
                 <small>Management System</small>
             </div>
+
         </div>
 
+        <!-- NAVIGATION -->
         <nav>
-            <a href="dashboard.html" class="active">▦ Dashboard</a>
-            <a href="record-profit.html">＋ Record Profit</a>
-            <a href="profit-history.html">▤ Profit History</a>
-            <a href="staff.html" id="staffLink">♙ Staff Management</a>
-            <a href="reports.html" id="reportsLink">▥ Reports</a>
+
+            <a href="dashboard.html" class="active">
+                ▦ Dashboard
+            </a>
+
+            <a href="record-profit.html">
+                ＋ Record Profit
+            </a>
+
+            <a href="profit-history.html">
+                ▤ Profit History
+            </a>
+
+            <a href="staff.html" id="staffLink">
+                ♙ Staff Management
+            </a>
+
+            <a href="reports.html" id="reportsLink">
+                ▥ Reports
+            </a>
+
         </nav>
 
+        <!-- LOGOUT -->
         <button id="logoutButton" class="logout-button">
             ⇥ Sign Out
         </button>
+
     </aside>
 
+    <!-- SIDEBAR OVERLAY -->
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOP BAR -->
         <header class="topbar">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Welcome to your profit management overview.</p>
+
+            <div class="topbar-left">
+
+                <!-- MOBILE MENU BUTTON -->
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainSidebar"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your profit management overview.</p>
+                </div>
+
             </div>
+
+            <!-- USER INFORMATION -->
             <div class="user-info">
+
                 <span id="userName">Loading...</span>
+
                 <span id="userRole">Loading...</span>
+
             </div>
+
         </header>
+
+
+        <!-- ==================================
+             SUMMARY CARDS
+        ================================== -->
 
         <section class="summary-cards">
 
+            <!-- TODAY'S PROFIT -->
             <div class="summary-card">
+
                 <p>Today's Profit</p>
+
                 <h2 id="todayProfit">GH₵ 0.00</h2>
+
                 <small>Profit recorded today</small>
+
             </div>
 
+
+            <!-- CUMULATIVE PROFIT -->
             <div class="summary-card">
+
                 <p>Cumulative Profit</p>
+
                 <h2 id="totalProfit">GH₵ 0.00</h2>
+
                 <small>Total accumulated profit</small>
+
             </div>
 
+
+            <!-- MONTHLY PROFIT -->
             <div class="summary-card">
+
                 <p>This Month</p>
+
                 <h2 id="monthlyProfit">GH₵ 0.00</h2>
+
                 <small>Current month's profit</small>
+
             </div>
 
+
+            <!-- BEST PROFIT DAY -->
             <div class="summary-card">
+
                 <p>Best Profit Day</p>
+
                 <h2 id="bestProfit">GH₵ 0.00</h2>
-                <small id="bestDate">No records yet</small>
+
+                <small id="bestDate">
+                    No records yet
+                </small>
+
+            </div>
+
+
+            <!-- FIRST HALF COMMISSION -->
+            <div class="summary-card commission-card">
+
+                <p>First 15 Days Commission</p>
+
+                <h2 id="first15DaysProfit">GH₵ 0.00</h2>
+
+                <small id="commissionPeriod">
+                    1st – 15th
+                </small>
+
+            </div>
+
+
+            <!-- SECOND HALF COMMISSION -->
+            <div class="summary-card second-commission-card">
+
+                <p>Second Half Commission</p>
+
+                <h2 id="secondHalfProfit">GH₵ 0.00</h2>
+
+                <small id="secondCommissionPeriod">
+                    16th – Last Day
+                </small>
+
             </div>
 
         </section>
+
+
+        <!-- ==================================
+             DASHBOARD GRID
+        ================================== -->
 
         <section class="dashboard-grid">
 
+            <!-- PROFIT CHART -->
             <div class="dashboard-panel chart-panel">
+
                 <h3>Daily Profit Performance</h3>
+
                 <p>Profit recorded over the last 7 days</p>
+
                 <canvas id="profitChart"></canvas>
+
             </div>
 
+
+            <!-- QUICK ACTIONS -->
             <div class="dashboard-panel">
+
                 <h3>Quick Actions</h3>
+
                 <p>Manage daily profit records</p>
 
-                <a class="action-button" href="record-profit.html">
+                <a
+                    class="action-button"
+                    href="record-profit.html"
+                >
                     + Record Daily Profit
                 </a>
 
-                <a class="action-button secondary"
-                   href="profit-history.html">
+                <a
+                    class="action-button secondary"
+                    href="profit-history.html"
+                >
                     View Profit History
                 </a>
+
             </div>
 
         </section>
 
+
+        <!-- ==================================
+             RECENT PROFIT RECORDS
+        ================================== -->
+
         <section class="dashboard-panel recent-panel">
+
             <h3>Recent Profit Records</h3>
 
             <div class="table-wrapper">
+
                 <table>
+
                     <thead>
+
                         <tr>
                             <th>Date</th>
                             <th>Staff Member</th>
                             <th>Description</th>
                             <th>Profit</th>
                         </tr>
+
                     </thead>
+
                     <tbody id="recentRecords">
+
                         <tr>
-                            <td colspan="4">Loading records...</td>
+                            <td colspan="4">
+                                Loading records...
+                            </td>
                         </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
+
         </section>
 
+
+        <!-- ==================================
+             FOOTER
+        ================================== -->
+
+        <footer class="dashboard-footer">
+
+            ERICSVAULT Daily Profit Tracker © 2026
+
+        </footer>
+
     </main>
+
 </div>
 
+
+<!-- DASHBOARD JAVASCRIPT -->
 <script type="module" src="js/dashboard.js"></script>
+
 </body>
 </html>
