@@ -454,14 +454,24 @@ function renderStaffPerformance() {
 // PROFIT CHART
 // ======================================
 
+// ======================================
+// RESPONSIVE PROFIT PERFORMANCE CHART
+// ======================================
+
 function renderChart() {
+    const canvas = document.getElementById('reportChart');
+
+    if (!canvas) return;
+
     const grouped = {};
 
     currentRecords.forEach(record => {
         let key = record.profit_date;
 
-        if (currentPeriod === 'yearly' ||
-            currentPeriod === 'all') {
+        if (
+            currentPeriod === 'yearly' ||
+            currentPeriod === 'all'
+        ) {
             key = record.profit_date.slice(0, 7);
         }
 
@@ -480,48 +490,105 @@ function renderChart() {
                 });
         }
 
-        return formatDate(label);
+        return new Date(label + 'T12:00:00')
+            .toLocaleDateString('en-GH', {
+                day: 'numeric',
+                month: 'short'
+            });
     });
 
     if (reportChart) {
         reportChart.destroy();
+        reportChart = null;
     }
 
-    reportChart = new Chart(
-        document.getElementById('reportChart'),
-        {
-            type: 'bar',
+    reportChart = new Chart(canvas, {
+        type: 'bar',
 
-            data: {
-                labels: formattedLabels,
+        data: {
+            labels: formattedLabels,
 
-                datasets: [{
-                    label: 'Profit (GH₵)',
-                    data: labels.map(label => grouped[label]),
-                    backgroundColor: '#167d64',
-                    borderRadius: 5
-                }]
+            datasets: [{
+                label: 'Profit (GH₵)',
+                data: labels.map(label => grouped[label]),
+                backgroundColor: '#167d64',
+                borderRadius: 5,
+                maxBarThickness: 45,
+                minBarLength: 3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            layout: {
+                padding: {
+                    top: 10,
+                    bottom: 5,
+                    left: 5,
+                    right: 10
+                }
             },
 
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
 
-                plugins: {
-                    legend: {
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return 'GH₵ ' +
+                                Number(context.raw).toLocaleString(
+                                    'en-GH',
+                                    {
+                                        minimumFractionDigits: 2,
+                                        maximumFractionDigits: 2
+                                    }
+                                );
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
                         display: false
+                    },
+
+                    ticks: {
+                        autoSkip: true,
+                        maxTicksLimit: 7,
+                        maxRotation: 45,
+                        minRotation: 0,
+                        font: {
+                            size: 10
+                        }
                     }
                 },
 
-                scales: {
-                    y: {
-                        beginAtZero: true
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        maxTicksLimit: 6,
+                        font: {
+                            size: 10
+                        },
+
+                        callback: function(value) {
+                            return 'GH₵ ' +
+                                Number(value).toLocaleString('en-GH');
+                        }
                     }
                 }
             }
         }
-    );
+    });
 }
+
 
 // ======================================
 // EXPORT CSV
