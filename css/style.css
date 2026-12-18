@@ -3059,3 +3059,35 @@ a {
     }
 }
 
+/* Profit performance chart responsiveness */
+
+.report-grid {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.report-grid canvas#reportChart {
+    display: block;
+    width: 100% !important;
+    height: 340px !important;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .report-grid canvas#reportChart {
+        height: 280px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .report-grid {
+        padding: 12px;
+    }
+
+    .report-grid canvas#reportChart {
+        height: 240px !important;
+    }
+}
+
+
