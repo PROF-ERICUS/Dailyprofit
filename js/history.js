@@ -39,8 +39,78 @@ function getStaffName(record) {
 }
 
 function showError(message) {
-    document.getElementById('historyMessage').textContent = message;
+    const historyMessage = document.getElementById('historyMessage');
+
+    if (historyMessage) {
+        historyMessage.textContent = message;
+    }
 }
+
+// ======================================
+// RESPONSIVE COLLAPSIBLE SIDEBAR
+// ======================================
+
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+const sidebar = document.getElementById('mainSidebar');
+
+function openSidebar() {
+    document.body.classList.add('sidebar-open');
+
+    if (sidebarToggle) {
+        sidebarToggle.setAttribute('aria-expanded', 'true');
+        sidebarToggle.setAttribute(
+            'aria-label',
+            'Close navigation menu'
+        );
+        sidebarToggle.textContent = '✕';
+    }
+}
+
+function closeSidebar() {
+    document.body.classList.remove('sidebar-open');
+
+    if (sidebarToggle) {
+        sidebarToggle.setAttribute('aria-expanded', 'false');
+        sidebarToggle.setAttribute(
+            'aria-label',
+            'Open navigation menu'
+        );
+        sidebarToggle.textContent = '☰';
+    }
+}
+
+if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => {
+        if (document.body.classList.contains('sidebar-open')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+}
+
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener('click', closeSidebar);
+}
+
+if (sidebar) {
+    sidebar.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', closeSidebar);
+    });
+}
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closeSidebar();
+    }
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        closeSidebar();
+    }
+});
 
 // ======================================
 // INITIALIZE HISTORY
@@ -75,8 +145,11 @@ async function initializeHistory() {
         profile.role;
 
     if (profile.role !== 'admin') {
-        document.getElementById('staffLink').style.display = 'none';
-        document.getElementById('reportsLink').style.display = 'none';
+        const staffLink = document.getElementById('staffLink');
+        const reportsLink = document.getElementById('reportsLink');
+
+        if (staffLink) staffLink.style.display = 'none';
+        if (reportsLink) reportsLink.style.display = 'none';
     }
 
     await loadRecords(profile.role, authData.user.id);
@@ -113,7 +186,7 @@ async function loadRecords(role, userId) {
         .order('profit_date', { ascending: false })
         .order('created_at', { ascending: false });
 
-    // Authenticated staff only see their own authenticated records.
+    // Staff only see their own authenticated records.
     // Admins see all records, including name-only staff submissions.
     if (role !== 'admin') {
         query = query.eq('created_by', userId);
