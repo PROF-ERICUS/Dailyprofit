@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Profit | Daily Profit Tracker</title>
+
+    <title>Staff Dashboard | ERICSVAULT</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -12,31 +14,58 @@
 
 <main class="staff-dashboard">
 
+    <!-- STAFF HEADER -->
     <header class="staff-header">
-        <div>
-            <h1>DAILY PROFIT TRACKER</h1>
-            <p>Welcome, <strong id="staffName">Staff</strong></p>
+
+        <div class="staff-brand">
+
+            <div class="staff-logo">
+                <img
+                    src="assets/ERICSVAULT LOGO.pdf.jpeg"
+                    alt="ERICSVAULT Logo"
+                >
+            </div>
+
+            <div>
+                <h1>ERICSVAULT</h1>
+                <p>
+                    Welcome,
+                    <strong id="staffName">Staff</strong>
+                </p>
+                <small>Daily Profit Tracker</small>
+            </div>
+
         </div>
 
         <button type="button" id="changeStaff">
             Change Staff
         </button>
+
     </header>
 
+    <!-- STAFF CONTENT -->
     <div class="staff-layout">
 
         <!-- LEFT: PROFIT ENTRY -->
         <section class="staff-entry-card">
 
-            <h2>Record Daily Profit</h2>
+            <div class="staff-section-heading">
+                <div class="staff-section-icon">₵</div>
 
-            <p class="section-description">
-                Enter your daily profit details below.
-            </p>
+                <div>
+                    <h2>Record Daily Profit</h2>
+
+                    <p class="section-description">
+                        Enter your daily profit details below.
+                    </p>
+                </div>
+            </div>
 
             <form id="profitForm">
 
-                <label for="profitAmount">Profit Amount (GH₵)</label>
+                <label for="profitAmount">
+                    Profit Amount (GH₵)
+                </label>
 
                 <input
                     type="number"
@@ -47,7 +76,9 @@
                     required
                 >
 
-                <label for="profitDate">Profit Date</label>
+                <label for="profitDate">
+                    Profit Date
+                </label>
 
                 <input
                     type="date"
@@ -55,11 +86,14 @@
                     required
                 >
 
-                <label for="description">Description (Optional)</label>
+                <label for="description">
+                    Description (Optional)
+                </label>
 
                 <textarea
                     id="description"
                     rows="4"
+                    maxlength="500"
                     placeholder="Enter a short description"
                 ></textarea>
 
@@ -73,15 +107,20 @@
 
         </section>
 
-
         <!-- RIGHT: PROFIT HISTORY -->
         <section class="staff-history-card">
 
-            <h2>My Profit History</h2>
+            <div class="staff-section-heading">
+                <div class="staff-section-icon">▤</div>
 
-            <p class="section-description">
-                Track your submitted profit records.
-            </p>
+                <div>
+                    <h2>My Profit History</h2>
+
+                    <p class="section-description">
+                        Track your submitted profit records.
+                    </p>
+                </div>
+            </div>
 
             <!-- PROFIT SUMMARY -->
             <div class="staff-summary-grid">
@@ -97,7 +136,6 @@
                 </div>
 
             </div>
-
 
             <!-- COLLAPSIBLE PROFIT HISTORY -->
             <details class="history-accordion">
@@ -118,7 +156,6 @@
                     </span>
 
                 </summary>
-
 
                 <!-- HISTORY TABLE -->
                 <div class="staff-history-table">
@@ -152,6 +189,11 @@
         </section>
 
     </div>
+
+    <!-- FOOTER -->
+    <footer class="staff-footer">
+        ERICSVAULT Daily Profit Tracker © 2026
+    </footer>
 
 </main>
 
