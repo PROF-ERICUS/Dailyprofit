@@ -3148,3 +3148,154 @@ a {
     }
 }
 
+/* ==================================
+   PROFIT RECORD EDIT MODAL
+================================== */
+
+.edit-record-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.edit-record-content {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    margin: auto;
+}
+
+.edit-record-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.edit-record-heading h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+#closeEditModal {
+    border: none;
+    background: #f1f3f5;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.edit-record-content form {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.edit-record-content form label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.edit-record-content input,
+.edit-record-content textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.edit-record-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.edit-record-actions button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#cancelEdit {
+    background: #eee;
+    color: #333;
+}
+
+#saveEditButton {
+    background: #167d64;
+    color: white;
+}
+
+#saveEditButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media(max-width: 480px) {
+    .edit-record-content {
+        padding: 18px;
+    }
+
+    .edit-record-actions button {
+        flex: 1;
+    }
+}
+
+
+/* Profit history record actions */
+
+.record-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.edit-record-btn,
+.delete-record-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-record-btn {
+    background: #e4f3ed;
+    color: #167d64;
+}
+
+.delete-record-btn {
+    background: #fdeaea;
+    color: #c0392b;
+}
+
+.edit-record-btn:hover {
+    background: #cce9dd;
+}
+
+.delete-record-btn:hover {
+    background: #f8d5d5;
+}
+
+.record-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
