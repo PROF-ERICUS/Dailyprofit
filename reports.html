@@ -161,7 +161,8 @@
         <!-- CHART AND STAFF PERFORMANCE -->
         <section class="dashboard-grid report-grid">
 
-            <div class="dashboard-panel">
+            <!-- PROFIT PERFORMANCE -->
+            <div class="dashboard-panel profit-chart-panel">
 
                 <h3>Profit Performance</h3>
 
@@ -169,10 +170,14 @@
                     Profit distribution across the selected period.
                 </p>
 
-                <canvas id="reportChart"></canvas>
+                <!-- RESPONSIVE CHART CONTAINER -->
+                <div class="chart-container">
+                    <canvas id="reportChart"></canvas>
+                </div>
 
             </div>
 
+            <!-- STAFF PERFORMANCE -->
             <div class="dashboard-panel">
 
                 <h3>Top Performing Staff</h3>
@@ -239,6 +244,7 @@
 
         </section>
 
+        <!-- FOOTER -->
         <footer class="dashboard-footer">
             ERICSVAULT Daily Profit Tracker © 2026
         </footer>
