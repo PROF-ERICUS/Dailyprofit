@@ -4,18 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Access | Daily Profit Tracker</title>
+
+    <title>Staff Access | ERICSVAULT</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <main class="login-container">
+
         <div class="login-card">
-            <h1>DAILY PROFIT TRACKER</h1>
-            <p>Select your name to continue</p>
+
+            <div class="login-logo">
+                <img
+                    src="assets/ERICSVAULT LOGO.pdf.jpeg"
+                    alt="ERICSVAULT Logo"
+                >
+            </div>
+
+            <h1>ERICSVAULT</h1>
+
+            <p class="login-subtitle">
+                DAILY PROFIT TRACKER
+            </p>
+
+            <p>
+                Select your name to continue.
+            </p>
 
             <form id="staffAccessForm">
-                <label for="staffSelect">Staff Name</label>
+
+                <label for="staffSelect">
+                    Staff Name
+                </label>
+
                 <select id="staffSelect" required>
                     <option value="">Loading staff...</option>
                 </select>
@@ -23,16 +46,25 @@
                 <button type="submit" id="continueBtn">
                     Continue
                 </button>
+
             </form>
 
             <p id="message"></p>
 
-            <p>
+            <p class="admin-login-link">
+                Are you an administrator?
                 <a href="index.html">Administrator Login</a>
             </p>
+
+            <div class="login-footer">
+                ERICSVAULT © 2026
+            </div>
+
         </div>
+
     </main>
 
     <script type="module" src="js/staff-access.js"></script>
+
 </body>
 </html>
