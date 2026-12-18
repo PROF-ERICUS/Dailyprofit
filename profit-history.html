@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Profit History | Profit Tracker</title>
+    <title>Profit History | ERICSVAULT</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -18,9 +18,7 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="mainSidebar">
 
-        <!-- BRAND -->
         <div class="sidebar-brand">
-
             <div class="brand-icon">
                 <img
                     src="assets/ERICSVAULT LOGO.pdf.jpeg"
@@ -29,51 +27,26 @@
             </div>
 
             <div>
-                <h2>Profit Tracker</h2>
-                <small>Management System</small>
+                <h2>ERICSVAULT</h2>
+                <small>Daily Profit Tracker</small>
             </div>
-
         </div>
 
-        <!-- NAVIGATION -->
         <nav>
-
-            <a href="dashboard.html">
-                ▦ Dashboard
-            </a>
-
-            <a href="record-profit.html">
-                ＋ Record Profit
-            </a>
-
-            <a href="profit-history.html" class="active">
-                ▤ Profit History
-            </a>
-
-            <a href="staff.html" id="staffLink">
-                ♙ Staff Management
-            </a>
-
-            <a href="reports.html" id="reportsLink">
-                ▥ Reports
-            </a>
-
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="record-profit.html">＋ Record Profit</a>
+            <a href="profit-history.html" class="active">▤ Profit History</a>
+            <a href="staff.html" id="staffLink">♙ Staff Management</a>
+            <a href="reports.html" id="reportsLink">▥ Reports</a>
         </nav>
 
-        <!-- LOGOUT -->
         <button id="logoutButton" class="logout-button">
             ⇥ Sign Out
         </button>
 
     </aside>
 
-
-    <!-- SIDEBAR OVERLAY -->
-    <div
-        class="sidebar-overlay"
-        id="sidebarOverlay"
-    ></div>
-
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -90,9 +63,7 @@
                     aria-label="Open navigation menu"
                     aria-expanded="false"
                     aria-controls="mainSidebar"
-                >
-                    ☰
-                </button>
+                >☰</button>
 
                 <div>
                     <h1>Profit History</h1>
@@ -101,78 +72,51 @@
 
             </div>
 
-            <!-- USER INFORMATION -->
             <div class="user-info">
-
                 <span id="userName">Loading...</span>
-
                 <span id="userRole">Loading...</span>
-
             </div>
 
         </header>
 
-
-        <!-- ==================================
-             HISTORY SUMMARY
-        ================================== -->
-
+        <!-- SUMMARY -->
         <section class="history-summary">
 
             <div class="summary-card">
-
                 <p>Filtered Profit Total</p>
-
                 <h2 id="filteredTotal">GH₵ 0.00</h2>
-
                 <small id="recordCount">0 records</small>
-
             </div>
 
-
             <div class="summary-card">
-
                 <p>Highest Individual Entry</p>
-
                 <h2 id="highestEntry">GH₵ 0.00</h2>
-
                 <small>Within current results</small>
-
             </div>
 
         </section>
 
-
-        <!-- ==================================
-             PROFIT HISTORY PANEL
-        ================================== -->
-
+        <!-- HISTORY PANEL -->
         <section class="dashboard-panel history-panel">
 
-            <!-- HEADING -->
             <div class="history-heading">
 
                 <div>
                     <h3>All Profit Records</h3>
-                    <p>Search and filter your profit history.</p>
+                    <p>Search, filter, edit and manage profit records.</p>
                 </div>
 
-                <button
-                    id="exportCSV"
-                    class="export-button"
-                >
+                <button id="exportCSV" class="export-button">
                     ↓ Export CSV
                 </button>
 
             </div>
 
-
-            <!-- FILTER CONTROLS -->
+            <!-- FILTERS -->
             <div class="filter-controls">
 
                 <div>
                     <label for="searchInput">Search</label>
-
                     <input
                         type="search"
                         id="searchInput"
@@ -180,49 +124,28 @@
                     >
                 </div>
 
-
                 <div>
                     <label for="startDate">From Date</label>
-
-                    <input
-                        type="date"
-                        id="startDate"
-                    >
+                    <input type="date" id="startDate">
                 </div>
-
 
                 <div>
                     <label for="endDate">To Date</label>
-
-                    <input
-                        type="date"
-                        id="endDate"
-                    >
+                    <input type="date" id="endDate">
                 </div>
 
-
                 <div class="filter-actions">
-
-                    <button id="filterButton">
-                        Apply Filters
-                    </button>
-
-                    <button id="clearFilters">
-                        Clear
-                    </button>
-
+                    <button id="filterButton">Apply Filters</button>
+                    <button id="clearFilters">Clear</button>
                 </div>
 
             </div>
 
-
-            <!-- MESSAGE -->
             <div
                 id="historyMessage"
                 class="history-message"
                 role="status"
             ></div>
-
 
             <!-- RECORDS TABLE -->
             <div class="table-wrapper">
@@ -230,26 +153,20 @@
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>Date</th>
                             <th>Staff Member</th>
                             <th>Description</th>
                             <th>Profit Amount</th>
                             <th>Recorded On</th>
+                            <th>Actions</th>
                         </tr>
-
                     </thead>
 
-
                     <tbody id="historyTable">
-
                         <tr>
-                            <td colspan="5">
-                                Loading records...
-                            </td>
+                            <td colspan="6">Loading records...</td>
                         </tr>
-
                     </tbody>
 
                 </table>
@@ -258,8 +175,92 @@
 
         </section>
 
+        <!-- EDIT RECORD MODAL -->
+        <div
+            id="editRecordModal"
+            class="edit-record-modal"
+            style="display:none;"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="editRecordTitle"
+        >
 
-        <!-- FOOTER -->
+            <div class="edit-record-content">
+
+                <div class="edit-record-heading">
+                    <h2 id="editRecordTitle">Edit Profit Record</h2>
+
+                    <button
+                        type="button"
+                        id="closeEditModal"
+                        aria-label="Close edit form"
+                    >✕</button>
+                </div>
+
+                <p>Update the details of this profit entry.</p>
+
+                <form id="editProfitForm">
+
+                    <input
+                        type="hidden"
+                        id="editRecordId"
+                    >
+
+                    <div>
+                        <label for="editProfitDate">Profit Date</label>
+                        <input
+                            type="date"
+                            id="editProfitDate"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="editProfitAmount">Profit Amount (GH₵)</label>
+                        <input
+                            type="number"
+                            id="editProfitAmount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="editDescription">Description</label>
+                        <textarea
+                            id="editDescription"
+                            rows="3"
+                            placeholder="Enter profit description..."
+                        ></textarea>
+                    </div>
+
+                    <div
+                        id="editMessage"
+                        class="history-message"
+                        role="status"
+                    ></div>
+
+                    <div class="edit-record-actions">
+
+                        <button
+                            type="button"
+                            id="cancelEdit"
+                        >Cancel</button>
+
+                        <button
+                            type="submit"
+                            id="saveEditButton"
+                        >Save Changes</button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
         <footer class="dashboard-footer">
             ERICSVAULT Daily Profit Tracker © 2026
         </footer>
@@ -268,8 +269,6 @@
 
 </div>
 
-
-<!-- HISTORY JAVASCRIPT -->
 <script type="module" src="js/history.js"></script>
 
 </body>
