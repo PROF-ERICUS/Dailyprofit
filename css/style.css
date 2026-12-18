@@ -2119,3 +2119,520 @@ a {
     object-fit: contain;
     display: block;
 }
+
+/* ======================================
+   ERICSVAULT LOGO
+====================================== */
+
+.sidebar-brand .brand-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-brand .brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+}
+
+/* ======================================
+   SUMMARY CARDS
+====================================== */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    min-width: 0;
+    padding: 22px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+/* ======================================
+   FIRST 15 DAYS COMMISSION
+====================================== */
+
+.commission-card {
+    border-left: 4px solid #167d64;
+    background: #f0faf6;
+}
+
+.commission-card h2 {
+    color: #167d64;
+}
+
+.commission-card p {
+    font-weight: 600;
+}
+
+/* ======================================
+   DASHBOARD FOOTER
+====================================== */
+
+.dashboard-footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #777777;
+    font-size: 13px;
+}
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 768px) {
+
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h2 {
+        font-size: 19px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Second Half Commission Card */
+
+.second-commission-card {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+}
+
+.second-commission-card h2 {
+    color: #2563eb;
+}
+
+/* Responsive Summary Cards */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ======================================
+   RESPONSIVE COLLAPSIBLE SIDEBAR
+====================================== */
+
+/* Topbar layout */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Menu toggle button */
+
+.sidebar-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 8px;
+    background: #167d64;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-toggle:hover {
+    background: #10634f;
+}
+
+/* Overlay */
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* ======================================
+   TABLET AND MOBILE
+====================================== */
+
+@media (max-width: 768px) {
+
+    .sidebar-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .app-layout {
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        max-width: 85vw;
+        height: 100vh;
+        z-index: 1001;
+
+        transform: translateX(-105%);
+        transition: transform 0.3s ease;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease,
+                    visibility 0.3s ease;
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .user-info {
+        margin-left: auto;
+    }
+
+}
+
+/* ======================================
+   SMALL PHONES
+====================================== */
+
+@media (max-width: 480px) {
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .topbar p {
+        font-size: 12px;
+    }
+
+    .user-info {
+        font-size: 12px;
+    }
+
+}
+
+.sidebar-brand .brand-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-brand .brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+}
+
+
+/* ======================================
+   ERICSVAULT STAFF ACCESS BRANDING
+====================================== */
+
+.login-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #167d64;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: -5px;
+}
+
+.admin-login-link {
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.admin-login-link a {
+    color: #167d64;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-login-link a:hover {
+    text-decoration: underline;
+}
+
+.login-footer {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        width: 92%;
+        padding: 25px 18px;
+    }
+
+    .login-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .login-card h1 {
+        font-size: 21px;
+    }
+}
+
+/* ======================================
+   ERICSVAULT STAFF DASHBOARD BRANDING
+====================================== */
+
+.staff-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.staff-logo {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.staff-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+}
+
+.staff-brand h1 {
+    margin-bottom: 5px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.staff-brand small {
+    color: #167d64;
+    font-weight: 600;
+}
+
+.staff-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.staff-section-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 10px;
+    background: #e8f5f0;
+    color: #167d64;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.staff-footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 18px;
+    color: #888;
+    font-size: 12px;
+}
+
+.staff-history-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.staff-history-table table {
+    width: 100%;
+    min-width: 400px;
+    border-collapse: collapse;
+}
+
+.staff-history-table th,
+.staff-history-table td {
+    padding: 12px;
+    text-align: left;
+}
+
+.history-accordion summary {
+    cursor: pointer;
+}
+
+.history-accordion[open] .history-toggle .arrow {
+    transform: rotate(180deg);
+    display: inline-block;
+}
+
+@media (max-width: 768px) {
+    .staff-dashboard {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .staff-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .staff-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-entry-card,
+    .staff-history-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .staff-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .staff-brand h1 {
+        font-size: 20px;
+    }
+
+    .staff-logo {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+    }
+
+    .staff-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-header button {
+        width: 100%;
+    }
+}
