@@ -4,19 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Record Profit | Profit Tracker</title>
+    <title>Record Profit | ERICSVAULT</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <div class="app-layout">
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="mainSidebar">
+
         <div class="sidebar-brand">
-            <div class="brand-icon">₵</div>
+            <div class="brand-icon">
+                <img
+                    src="assets/ERICSVAULT LOGO.pdf.jpeg"
+                    alt="ERICSVAULT Logo"
+                >
+            </div>
+
             <div>
-                <h2>Profit Tracker</h2>
-                <small>Management System</small>
+                <h2>ERICSVAULT</h2>
+                <small>Daily Profit Tracker</small>
             </div>
         </div>
 
@@ -31,26 +38,47 @@
         <button id="logoutButton" class="logout-button">
             ⇥ Sign Out
         </button>
+
     </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <main class="main-content">
 
         <header class="topbar">
-            <div>
-                <h1>Record Daily Profit</h1>
-                <p>Enter the profit made for the selected day.</p>
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainSidebar"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Record Daily Profit</h1>
+                    <p>Enter the profit made for the selected day.</p>
+                </div>
+
             </div>
 
             <div class="user-info">
                 <span id="userName">Loading...</span>
                 <span id="userRole">Loading...</span>
             </div>
+
         </header>
 
         <section class="record-container">
 
             <div class="record-heading">
                 <div class="record-icon">₵</div>
+
                 <div>
                     <h2>New Profit Entry</h2>
                     <p>All amounts must be entered in Ghana cedis.</p>
@@ -60,10 +88,13 @@
             <form id="recordProfitForm">
 
                 <div class="form-group">
-                    <label for="profitAmount">Profit Amount (GH₵)</label>
+                    <label for="profitAmount">
+                        Profit Amount (GH₵)
+                    </label>
 
                     <div class="amount-input">
                         <span>GH₵</span>
+
                         <input
                             type="number"
                             id="profitAmount"
@@ -77,6 +108,7 @@
 
                 <div class="form-group">
                     <label for="profitDate">Profit Date</label>
+
                     <input
                         type="date"
                         id="profitDate"
@@ -112,6 +144,7 @@
         </section>
 
     </main>
+
 </div>
 
 <script type="module" src="js/profit.js"></script>
