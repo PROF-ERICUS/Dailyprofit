@@ -4,6 +4,9 @@ import { supabase } from './supabase.js';
 let allRecords = [];
 let filteredRecords = [];
 
+let currentUserId = null;
+let currentUserRole = null;
+
 const money = amount =>
     'GH₵ ' + Number(amount || 0).toLocaleString('en-GH', {
         minimumFractionDigits: 2,
@@ -43,6 +46,16 @@ function showError(message) {
 
     if (historyMessage) {
         historyMessage.textContent = message;
+        historyMessage.style.color = '#c0392b';
+    }
+}
+
+function showSuccess(message) {
+    const historyMessage = document.getElementById('historyMessage');
+
+    if (historyMessage) {
+        historyMessage.textContent = message;
+        historyMessage.style.color = '#167d64';
     }
 }
 
@@ -103,6 +116,7 @@ if (sidebar) {
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
         closeSidebar();
+        closeEditModal();
     }
 });
 
@@ -125,11 +139,13 @@ async function initializeHistory() {
         return;
     }
 
+    currentUserId = authData.user.id;
+
     const { data: profile, error: profileError } =
         await supabase
             .from('profiles')
             .select('full_name, role, is_active')
-            .eq('id', authData.user.id)
+            .eq('id', currentUserId)
             .single();
 
     if (profileError || !profile || !profile.is_active) {
@@ -137,6 +153,8 @@ async function initializeHistory() {
         window.location.href = 'index.html';
         return;
     }
+
+    currentUserRole = profile.role;
 
     document.getElementById('userName').textContent =
         profile.full_name;
@@ -152,7 +170,7 @@ async function initializeHistory() {
         if (reportsLink) reportsLink.style.display = 'none';
     }
 
-    await loadRecords(profile.role, authData.user.id);
+    await loadRecords(profile.role, currentUserId);
 }
 
 // ======================================
@@ -163,7 +181,7 @@ async function loadRecords(role, userId) {
     const tbody = document.getElementById('historyTable');
 
     tbody.innerHTML = `
-        <tr><td colspan="5">Loading profit records...</td></tr>
+        <tr><td colspan="6">Loading profit records...</td></tr>
     `;
 
     let query = supabase
@@ -199,7 +217,7 @@ async function loadRecords(role, userId) {
         showError('Unable to load records: ' + error.message);
 
         tbody.innerHTML = `
-            <tr><td colspan="5">Unable to load records.</td></tr>
+            <tr><td colspan="6">Unable to load records.</td></tr>
         `;
         return;
     }
@@ -241,6 +259,18 @@ function applyFilters() {
 }
 
 // ======================================
+// RECORD ACTION PERMISSIONS
+// ======================================
+
+function canManageRecord(record) {
+    if (currentUserRole === 'admin') {
+        return true;
+    }
+
+    return record.created_by === currentUserId;
+}
+
+// ======================================
 // DISPLAY HISTORY
 // ======================================
 
@@ -270,7 +300,7 @@ function renderHistory() {
     if (!filteredRecords.length) {
         tbody.innerHTML = `
             <tr>
-                <td colspan="5">No matching profit records found.</td>
+                <td colspan="6">No matching profit records found.</td>
             </tr>
         `;
         return;
@@ -283,18 +313,344 @@ function renderHistory() {
             ? new Date(record.created_at).toLocaleString('en-GH')
             : '-';
 
+        const actions = canManageRecord(record)
+            ? `
+                <div class="record-actions">
+                    <button
+                        type="button"
+                        class="edit-record-btn"
+                        data-action="edit"
+                        data-record-id="${escapeHTML(record.id)}"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        class="delete-record-btn"
+                        data-action="delete"
+                        data-record-id="${escapeHTML(record.id)}"
+                    >
+                        Delete
+                    </button>
+                </div>
+            `
+            : '<span>-</span>';
+
         return `
             <tr>
                 <td>${formatDate(record.profit_date)}</td>
+
                 <td>${escapeHTML(staffName)}</td>
+
                 <td>${escapeHTML(record.description || '-')}</td>
+
                 <td>
                     <strong>${money(record.profit_amount)}</strong>
                 </td>
+
                 <td>${escapeHTML(recordedOn)}</td>
+
+                <td>${actions}</td>
             </tr>
         `;
     }).join('');
+}
+
+// ======================================
+// EDIT MODAL
+// ======================================
+
+const editModal = document.getElementById('editRecordModal');
+const editForm = document.getElementById('editProfitForm');
+
+function openEditModal(record) {
+    if (!record || !canManageRecord(record)) {
+        showError('You are not allowed to edit this record.');
+        return;
+    }
+
+    document.getElementById('editRecordId').value = record.id;
+
+    document.getElementById('editProfitDate').value =
+        record.profit_date;
+
+    document.getElementById('editProfitAmount').value =
+        record.profit_amount;
+
+    document.getElementById('editDescription').value =
+        record.description || '';
+
+    document.getElementById('editMessage').textContent = '';
+
+    document.getElementById('saveEditButton').disabled = false;
+
+    editModal.style.display = 'flex';
+
+    document.getElementById('editProfitAmount').focus();
+}
+
+function closeEditModal() {
+    if (editModal) {
+        editModal.style.display = 'none';
+    }
+
+    if (editForm) {
+        editForm.reset();
+    }
+
+    const editMessage = document.getElementById('editMessage');
+
+    if (editMessage) {
+        editMessage.textContent = '';
+    }
+}
+
+// ======================================
+// SAVE EDITED PROFIT RECORD
+// ======================================
+
+async function saveEditedRecord(event) {
+    event.preventDefault();
+
+    const recordId = document.getElementById('editRecordId').value;
+
+    const record = allRecords.find(
+        item => String(item.id) === String(recordId)
+    );
+
+    if (!record || !canManageRecord(record)) {
+        document.getElementById('editMessage').textContent =
+            'You are not allowed to edit this record.';
+        return;
+    }
+
+    const profitDate = document.getElementById('editProfitDate').value;
+
+    const profitAmount = Number(
+        document.getElementById('editProfitAmount').value
+    );
+
+    const description = document
+        .getElementById('editDescription')
+        .value.trim();
+
+    const editMessage = document.getElementById('editMessage');
+    const saveButton = document.getElementById('saveEditButton');
+
+    if (!profitDate) {
+        editMessage.textContent = 'Please select a profit date.';
+        return;
+    }
+
+    if (!Number.isFinite(profitAmount) || profitAmount <= 0) {
+        editMessage.textContent =
+            'Enter a valid profit amount greater than zero.';
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving...';
+
+    try {
+        let query = supabase
+            .from('profit_records')
+            .update({
+                profit_date: profitDate,
+                profit_amount: profitAmount,
+                description: description || null
+            })
+            .eq('id', recordId);
+
+        // Additional ownership restriction for staff.
+        if (currentUserRole !== 'admin') {
+            query = query.eq('created_by', currentUserId);
+        }
+
+        const { data, error } = await query
+            .select('id')
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error(
+                'Record was not updated. Check your permissions or whether the record still exists.'
+            );
+        }
+
+        closeEditModal();
+
+        await reloadHistory();
+
+        showSuccess('Profit record updated successfully.');
+
+    } catch (error) {
+        console.error('Update error:', error);
+
+        editMessage.textContent =
+            'Unable to update record: ' + error.message;
+
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = 'Save Changes';
+    }
+}
+
+// ======================================
+// DELETE PROFIT RECORD
+// ======================================
+
+async function deleteRecord(recordId) {
+    const record = allRecords.find(
+        item => String(item.id) === String(recordId)
+    );
+
+    if (!record || !canManageRecord(record)) {
+        showError('You are not allowed to delete this record.');
+        return;
+    }
+
+    const confirmed = window.confirm(
+        `Are you sure you want to permanently delete this profit record?\n\n` +
+        `Staff: ${getStaffName(record)}\n` +
+        `Amount: ${money(record.profit_amount)}\n` +
+        `Date: ${formatDate(record.profit_date)}\n\n` +
+        `This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    showError('Deleting profit record...');
+
+    try {
+        let query = supabase
+            .from('profit_records')
+            .delete()
+            .eq('id', recordId);
+
+        // Additional ownership restriction for staff.
+        if (currentUserRole !== 'admin') {
+            query = query.eq('created_by', currentUserId);
+        }
+
+        const { data, error } = await query
+            .select('id')
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error(
+                'Record was not deleted. Check your permissions or whether the record still exists.'
+            );
+        }
+
+        await reloadHistory();
+
+        showSuccess('Profit record deleted successfully.');
+
+    } catch (error) {
+        console.error('Delete error:', error);
+
+        showError('Unable to delete record: ' + error.message);
+    }
+}
+
+// ======================================
+// RELOAD HISTORY AFTER CHANGES
+// ======================================
+
+async function reloadHistory() {
+    let query = supabase
+        .from('profit_records')
+        .select(`
+            id,
+            profit_amount,
+            profit_date,
+            description,
+            created_at,
+            created_by,
+            staff_member_id,
+            profiles!profit_records_created_by_profiles_fkey (
+                full_name
+            ),
+            staff_members!profit_records_staff_member_id_fkey (
+                full_name
+            )
+        `)
+        .order('profit_date', { ascending: false })
+        .order('created_at', { ascending: false });
+
+    if (currentUserRole !== 'admin') {
+        query = query.eq('created_by', currentUserId);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+        console.error(error);
+        throw error;
+    }
+
+    allRecords = data || [];
+
+    applyFilters();
+}
+
+// ======================================
+// TABLE ACTION BUTTONS
+// ======================================
+
+document.getElementById('historyTable')
+    .addEventListener('click', async event => {
+
+        const button = event.target.closest('button[data-action]');
+
+        if (!button) return;
+
+        const action = button.dataset.action;
+        const recordId = button.dataset.recordId;
+
+        if (action === 'edit') {
+            const record = allRecords.find(
+                item => String(item.id) === String(recordId)
+            );
+
+            openEditModal(record);
+        }
+
+        if (action === 'delete') {
+            button.disabled = true;
+
+            try {
+                await deleteRecord(recordId);
+            } finally {
+                button.disabled = false;
+            }
+        }
+    });
+
+// ======================================
+// EDIT MODAL EVENT LISTENERS
+// ======================================
+
+if (editForm) {
+    editForm.addEventListener('submit', saveEditedRecord);
+}
+
+document.getElementById('closeEditModal')
+    ?.addEventListener('click', closeEditModal);
+
+document.getElementById('cancelEdit')
+    ?.addEventListener('click', closeEditModal);
+
+if (editModal) {
+    editModal.addEventListener('click', event => {
+        if (event.target === editModal) {
+            closeEditModal();
+        }
+    });
 }
 
 // ======================================
