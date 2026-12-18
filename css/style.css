@@ -2770,3 +2770,252 @@ a {
     }
 }
 
+
+
+/* ==========================================
+   FINAL ERICSVAULT SIDEBAR CORRECTION
+========================================== */
+
+/* Desktop sidebar */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.sidebar-brand > div:last-child {
+    min-width: 0;
+}
+
+.sidebar-brand h2 {
+    font-size: 17px;
+    white-space: normal;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 12px;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+/* Menu button */
+.sidebar-toggle {
+    display: none;
+}
+
+/* Overlay */
+.sidebar-overlay {
+    display: none;
+}
+
+/* ==========================================
+   MOBILE SIDEBAR
+========================================== */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .app-layout {
+        display: block !important;
+        width: 100% !important;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* Important: disable the old slideIn animation.
+       It was overriding the sidebar's hidden position. */
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+
+        width: 270px !important;
+        min-width: 0 !important;
+        max-width: 85vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        z-index: 2002 !important;
+
+        transform: translate3d(-110%, 0, 0) !important;
+        animation: none !important;
+
+        transition: transform 0.3s ease !important;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    /* Open sidebar */
+    body.sidebar-open .sidebar {
+        transform: translate3d(0, 0, 0) !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    /* Restore vertical navigation */
+    .sidebar nav {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 8px !important;
+        overflow: visible !important;
+    }
+
+    .sidebar nav a {
+        display: flex !important;
+        width: 100% !important;
+        padding: 14px 12px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        overflow-wrap: break-word !important;
+        flex-shrink: 0;
+    }
+
+    /* Sign out button */
+    .sidebar .logout-button {
+        width: 100%;
+        margin-top: auto;
+        flex-shrink: 0;
+    }
+
+    /* Main interface */
+    .main-content {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        box-sizing: border-box;
+    }
+
+    /* Background overlay */
+    .sidebar-overlay {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 2001 !important;
+
+        background: rgba(0, 0, 0, 0.55);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition: opacity 0.3s ease,
+                    visibility 0.3s ease;
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    /* Menu toggle */
+    .sidebar-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        width: 42px;
+        height: 42px;
+
+        position: relative;
+        z-index: 2003;
+
+        background: #167d64;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+
+        font-size: 23px;
+        cursor: pointer;
+    }
+
+    .topbar {
+        width: 100%;
+        flex-wrap: wrap;
+        box-sizing: border-box;
+    }
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .user-info {
+        margin-left: auto;
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 12px !important;
+    }
+
+    .sidebar {
+        width: 270px !important;
+        max-width: 85vw !important;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .summary-card {
+        min-width: 0;
+        padding: 13px;
+    }
+
+    .summary-card h2 {
+        font-size: 17px;
+    }
+}
+
+
