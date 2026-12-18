@@ -5,11 +5,81 @@ let currentRecords = [];
 let currentPeriod = 'monthly';
 let reportChart = null;
 
+// ======================================
+// CURRENCY FORMATTER
+// ======================================
+
 const money = value =>
     'GH₵ ' + Number(value || 0).toLocaleString('en-GH', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
+
+// ======================================
+// RESPONSIVE COLLAPSIBLE SIDEBAR
+// ======================================
+
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+const sidebar = document.getElementById('mainSidebar');
+
+function openSidebar() {
+    document.body.classList.add('sidebar-open');
+
+    if (sidebarToggle) {
+        sidebarToggle.setAttribute('aria-expanded', 'true');
+        sidebarToggle.setAttribute(
+            'aria-label',
+            'Close navigation menu'
+        );
+        sidebarToggle.textContent = '✕';
+    }
+}
+
+function closeSidebar() {
+    document.body.classList.remove('sidebar-open');
+
+    if (sidebarToggle) {
+        sidebarToggle.setAttribute('aria-expanded', 'false');
+        sidebarToggle.setAttribute(
+            'aria-label',
+            'Open navigation menu'
+        );
+        sidebarToggle.textContent = '☰';
+    }
+}
+
+if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => {
+        if (document.body.classList.contains('sidebar-open')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+}
+
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener('click', closeSidebar);
+}
+
+if (sidebar) {
+    sidebar.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', closeSidebar);
+    });
+}
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closeSidebar();
+    }
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        closeSidebar();
+    }
+});
 
 // ======================================
 // GENERAL FUNCTIONS
@@ -194,8 +264,14 @@ async function fetchAllRecords() {
 
 async function generateReport() {
     const message = document.getElementById('reportMessage');
+    const generateButton = document.getElementById('generateReport');
 
     message.textContent = 'Generating report...';
+
+    if (generateButton) {
+        generateButton.disabled = true;
+        generateButton.textContent = 'Generating...';
+    }
 
     try {
         const period = document.getElementById('reportPeriod').value;
@@ -226,8 +302,15 @@ async function generateReport() {
 
     } catch (error) {
         console.error(error);
+
         message.textContent =
             'Unable to generate report: ' + error.message;
+
+    } finally {
+        if (generateButton) {
+            generateButton.disabled = false;
+            generateButton.textContent = 'Generate Report';
+        }
     }
 }
 
@@ -254,7 +337,7 @@ function calculateSummary() {
 
     const days = Object.entries(dailyTotals);
 
-    const bestDay = days.sort((a, b) => b[1] - a[1])[0];
+    const bestDay = [...days].sort((a, b) => b[1] - a[1])[0];
 
     const average = days.length ? total / days.length : 0;
 
@@ -400,14 +483,18 @@ function renderChart() {
         return formatDate(label);
     });
 
-    if (reportChart) reportChart.destroy();
+    if (reportChart) {
+        reportChart.destroy();
+    }
 
     reportChart = new Chart(
         document.getElementById('reportChart'),
         {
             type: 'bar',
+
             data: {
                 labels: formattedLabels,
+
                 datasets: [{
                     label: 'Profit (GH₵)',
                     data: labels.map(label => grouped[label]),
@@ -415,12 +502,17 @@ function renderChart() {
                     borderRadius: 5
                 }]
             },
+
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
+
                 plugins: {
-                    legend: { display: false }
+                    legend: {
+                        display: false
+                    }
                 },
+
                 scales: {
                     y: {
                         beginAtZero: true
