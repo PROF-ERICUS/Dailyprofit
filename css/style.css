@@ -2771,7 +2771,6 @@ a {
 }
 
 
-
 /* ==========================================
    FINAL ERICSVAULT SIDEBAR CORRECTION
 ========================================== */
@@ -3018,7 +3017,6 @@ a {
     }
 }
 
-
 /* Responsive Profit Performance Chart */
 .report-grid {
     min-width: 0;
@@ -3090,4 +3088,63 @@ a {
     }
 }
 
+/* =====================================
+   ERICSVAULT RESPONSIVE REPORT CHART
+===================================== */
+
+.report-grid {
+    min-width: 0;
+    width: 100%;
+}
+
+.profit-chart-panel {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 340px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.chart-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+
+    .report-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        min-width: 0;
+    }
+
+    .profit-chart-panel {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .chart-container {
+        height: 260px;
+    }
+
+    .profit-chart-panel {
+        padding: 16px;
+    }
+}
 
